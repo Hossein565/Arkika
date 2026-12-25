@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HELLO ARNIKA Clock</title>
+<style>
+  :root { color-scheme: light; --page: #E8EDF4; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --page: #0E141E; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--page);
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+  .clock {
+    width: 100%;
+    max-width: 450px;
+    min-height: 300px;
+    padding: 25px 16px;
+    background: #18212F;
+    border-radius: 12px;
+    text-align: center;
+  }
+  h1 { color: white; font-size: 1.7rem; margin-bottom: 14px; }
+  #time {
+    color: #43D9C5;
+    font-size: clamp(2.2rem, 11vw, 2.8rem);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+  }
+  #date { color: #C5D1E0; font-size: 1.15rem; margin: 10px 0 22px; }
+  button {
+    font: inherit;
+    min-width: 110px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 4px;
+    background: #D94B4B;
+    color: white;
+    cursor: pointer;
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<main class="clock" id="clock">
+  <h1>ARNIKA SHOJAEE</h1>
+  <div id="time"></div>
+  <div id="date"></div>
+  <button id="close">Close</button>
+</main>
+
+<button id="open" hidden>Show clock</button>
+
+<script>
+  const clock = document.getElementById("clock");
+  const openButton = document.getElementById("open");
+
+  function updateClock() {
+    const now = new Date();
+    document.getElementById("time").textContent = now.toLocaleTimeString("en-US", {
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+    });
+    document.getElementById("date").textContent = now.toLocaleDateString("en-US", {
+      weekday: "long", month: "long", day: "2-digit", year: "numeric"
+    });
+  }
+
+  document.getElementById("close").onclick = () => {
+    clock.hidden = true;
+    openButton.hidden = false;
+  };
+  openButton.onclick = () => {
+    clock.hidden = false;
+    openButton.hidden = true;
+  };
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
